@@ -86,7 +86,11 @@ async function findDepositDoc(db, candidates) {
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
-    return res.status(200).json({ ok: true, service: 'payment-webhook' });
+    return res.status(200).json({
+      ok: true,
+      service: 'payment-webhook',
+      endpoint: 'https://milkberry-app.vercel.app/api/payment-webhook'
+    });
   }
 
   if (req.method !== 'POST') {
@@ -105,7 +109,11 @@ export default async function handler(req, res) {
       process.env.SUNPAY_WEBHOOK_SECRET || process.env.SUNPAY_API_SECRET;
 
     if (!isValidSignature(rawBody, sigHeader, webhookSecret)) {
-      return res.status(401).json({ error: 'Invalid webhook signature' });
+      return res.status(401).json({
+        error: 'Invalid webhook signature',
+        signature_present: Boolean(sigHeader),
+        secret_configured: Boolean(webhookSecret)
+      });
     }
 
     const payload = rawBody ? JSON.parse(rawBody) : (req.body || {});
