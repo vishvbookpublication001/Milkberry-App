@@ -25,7 +25,7 @@
       </div>
       <div>
         <label class="block text-xs text-slate-400 mb-1">Admin PIN</label>
-        <input id="adminPin" type="password" placeholder="Enter PIN (Default: 1234)"
+        <input id="adminPin" type="password" placeholder="Enter Admin PIN"
           class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
       </div>
       <p id="loginErr" class="text-xs text-rose-400 hidden"></p>
@@ -124,7 +124,7 @@
   </div>
 
   <script>
-    const EXPECTED_PIN = '1234';
+    const EXPECTED_PIN = 'Sawriyasethjikijai@@@112233160798';
     let db = null;
 
     function initFirebase(projectId, apiKey) {
@@ -151,7 +151,7 @@
         return;
       }
       if (pin !== EXPECTED_PIN) {
-        err.textContent = 'Galat Admin PIN (Default: 1234).';
+        err.textContent = 'Galat Admin PIN.';
         err.classList.remove('hidden');
         return;
       }
