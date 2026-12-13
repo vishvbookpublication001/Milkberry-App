@@ -2740,6 +2740,150 @@
       renderPlans();
     }
 
+
+    function getPlanArtSvg(planId) {
+      const arts = {
+        norm_1day_500: `
+          <svg viewBox="0 0 110 110" class="w-16 h-16 mt-2 drop-shadow-md">
+            <defs>
+              <linearGradient id="cup500" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF5F8"/>
+                <stop offset="100%" stop-color="#F8BBD0"/>
+              </linearGradient>
+              <radialGradient id="scoop500" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FF80AB"/>
+                <stop offset="65%" stop-color="#E91E63"/>
+                <stop offset="100%" stop-color="#AD1457"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="55" cy="95" rx="24" ry="5" fill="rgba(0,0,0,0.22)"/>
+            <circle cx="55" cy="48" r="22" fill="url(#scoop500)"/>
+            <path d="M36 52 Q45 60 55 52 Q65 60 74 52" fill="none" stroke="#FFFDF7" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="55" cy="24" r="5.5" fill="#D50000"/>
+            <path d="M55 19 Q61 13 66 17" fill="none" stroke="#4CAF50" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="34,54 76,54 69,90 41,90" fill="url(#cup500)" stroke="#F48FB1" stroke-width="1.5"/>
+            <rect x="33" y="51" width="44" height="6" rx="3" fill="#FFFFFF"/>
+            <text x="55" y="75" text-anchor="middle" fill="#AD1457" font-size="8" font-weight="900">1 CUP</text>
+          </svg>
+        `,
+        norm_1day_800: `
+          <svg viewBox="0 0 110 110" class="w-16 h-16 mt-2 drop-shadow-md">
+            <defs>
+              <radialGradient id="van800" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="70%" stop-color="#FFF3E0"/>
+                <stop offset="100%" stop-color="#FFE0B2"/>
+              </radialGradient>
+              <radialGradient id="ber800" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FF80AB"/>
+                <stop offset="70%" stop-color="#E91E63"/>
+                <stop offset="100%" stop-color="#880E4F"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="55" cy="98" rx="22" ry="4.5" fill="rgba(0,0,0,0.22)"/>
+            <polygon points="39,58 71,58 55,96" fill="#F4A460" stroke="#D2691E" stroke-width="1.5"/>
+            <line x1="43" y1="67" x2="67" y2="67" stroke="#D2691E" stroke-width="1.2"/>
+            <line x1="47" y1="77" x2="63" y2="77" stroke="#D2691E" stroke-width="1.2"/>
+            <circle cx="55" cy="48" r="19" fill="url(#van800)"/>
+            <circle cx="55" cy="28" r="16" fill="url(#ber800)"/>
+            <rect x="63" y="12" width="5" height="18" rx="2" transform="rotate(22 63 12)" fill="#D7CCC8" stroke="#8D6E63" stroke-width="1"/>
+            <circle cx="49" cy="14" r="4.5" fill="#D50000"/>
+          </svg>
+        `,
+        norm_3day_1600: `
+          <svg viewBox="0 0 120 110" class="w-16 h-16 mt-2 drop-shadow-md">
+            <defs>
+              <linearGradient id="tub1600" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#FCE4EC"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="60" cy="96" rx="42" ry="5" fill="rgba(0,0,0,0.24)"/>
+            <!-- Left Mini Cup -->
+            <circle cx="30" cy="56" r="13" fill="#FFF3E0"/>
+            <polygon points="18,58 42,58 38,88 22,88" fill="#F8BBD0"/>
+            <!-- Right Mini Cup -->
+            <circle cx="90" cy="56" r="13" fill="#FF80AB"/>
+            <polygon points="78,58 102,58 98,88 82,88" fill="#F8BBD0"/>
+            <!-- Center Swirl Tub -->
+            <circle cx="52" cy="42" r="16" fill="#FF4081"/>
+            <circle cx="68" cy="42" r="16" fill="#FFF8E1"/>
+            <circle cx="60" cy="28" r="14" fill="#E91E63"/>
+            <circle cx="60" cy="14" r="4.5" fill="#FFD54F"/>
+            <polygon points="36,46 84,46 78,92 42,92" fill="url(#tub1600)" stroke="#F48FB1" stroke-width="1.5"/>
+            <rect x="34" y="43" width="52" height="6" rx="3" fill="#E91E63"/>
+            <text x="60" y="72" text-anchor="middle" fill="#880E4F" font-size="8.5" font-weight="900">3X PACK</text>
+          </svg>
+        `,
+        norm_7day_3200: `
+          <svg viewBox="0 0 130 110" class="w-[74px] h-16 mt-2 drop-shadow-md">
+            <ellipse cx="65" cy="97" rx="50" ry="5.5" fill="rgba(0,0,0,0.26)"/>
+            <!-- Tall Sundae Glass Center -->
+            <path d="M46 42 L84 42 L77 78 L53 78 Z" fill="#FFF8FA" stroke="#F8BBD0" stroke-width="1.5"/>
+            <rect x="61" y="78" width="8" height="12" fill="#F8BBD0"/>
+            <ellipse cx="65" cy="91" rx="16" ry="4" fill="#FFFFFF"/>
+            <circle cx="55" cy="36" r="15" fill="#FF80AB"/>
+            <circle cx="75" cy="36" r="15" fill="#FFF3E0"/>
+            <circle cx="65" cy="22" r="14" fill="#E91E63"/>
+            <circle cx="65" cy="9" r="4.5" fill="#D50000"/>
+            <!-- Left & Right Cones + Cups -->
+            <polygon points="16,58 36,58 26,90" fill="#F4A460"/>
+            <circle cx="26" cy="50" r="12" fill="#FFF3E0"/>
+            <circle cx="26" cy="38" r="10" fill="#FF4081"/>
+            <polygon points="94,58 114,58 104,90" fill="#F4A460"/>
+            <circle cx="104" cy="50" r="12" fill="#FF80AB"/>
+            <circle cx="104" cy="38" r="10" fill="#FFF8E1"/>
+            <rect x="44" y="54" width="42" height="13" rx="6.5" fill="#AD1457"/>
+            <text x="65" y="63" text-anchor="middle" fill="#FFD54F" font-size="7.5" font-weight="900">SUNDAE 7X</text>
+          </svg>
+        `,
+        vip_5000: `
+          <svg viewBox="0 0 136 110" class="w-[78px] h-16 mt-2 drop-shadow-md">
+            <ellipse cx="68" cy="98" rx="56" ry="6" fill="rgba(0,0,0,0.28)"/>
+            <!-- Left & Right Family Tubs -->
+            <rect x="10" y="54" width="28" height="36" rx="5" fill="#FCE4EC" stroke="#FFD54F" stroke-width="1.2"/>
+            <circle cx="24" cy="48" r="13" fill="#FF80AB"/>
+            <rect x="98" y="54" width="28" height="36" rx="5" fill="#FCE4EC" stroke="#FFD54F" stroke-width="1.2"/>
+            <circle cx="112" cy="48" r="13" fill="#FFF3E0"/>
+            <!-- Center 5L VIP Bucket -->
+            <path d="M40 44 L96 44 L90 92 L46 92 Z" fill="#FFFFFF" stroke="#FFD54F" stroke-width="2"/>
+            <circle cx="54" cy="36" r="16" fill="#E91E63"/>
+            <circle cx="82" cy="36" r="16" fill="#FFF8E1"/>
+            <circle cx="68" cy="23" r="15" fill="#FF4081"/>
+            <!-- Golden Crown -->
+            <polygon points="57,12 61,4 68,10 75,4 79,12" fill="#FFD54F" stroke="#FF8F00" stroke-width="1"/>
+            <rect x="38" y="42" width="60" height="7" rx="3.5" fill="#FFD54F"/>
+            <text x="68" y="71" text-anchor="middle" fill="#880E4F" font-size="9" font-weight="900">5L VIP</text>
+          </svg>
+        `,
+        vip_10000: `
+          <svg viewBox="0 0 144 110" class="w-[82px] h-16 mt-2 drop-shadow-md">
+            <ellipse cx="72" cy="99" rx="62" ry="6" fill="rgba(0,0,0,0.3)"/>
+            <!-- Back Side Tubs -->
+            <rect x="8" y="58" width="24" height="32" rx="4" fill="#F8BBD0" stroke="#FFD54F" stroke-width="1"/>
+            <circle cx="20" cy="52" r="11" fill="#FFF3E0"/>
+            <rect x="112" y="58" width="24" height="32" rx="4" fill="#F8BBD0" stroke="#FFD54F" stroke-width="1"/>
+            <circle cx="124" cy="52" r="11" fill="#FF80AB"/>
+            <!-- Front Side Sundaes -->
+            <polygon points="28,62 46,62 37,93" fill="#F4A460"/>
+            <circle cx="37" cy="54" r="11" fill="#E91E63"/>
+            <polygon points="98,62 116,62 107,93" fill="#F4A460"/>
+            <circle cx="107" cy="54" r="11" fill="#FFF8E1"/>
+            <!-- Royal Mega Parlour Tub -->
+            <path d="M44 42 L100 42 L94 94 L50 94 Z" fill="#FFFDF7" stroke="#FFD54F" stroke-width="2.2"/>
+            <circle cx="56" cy="34" r="16" fill="#FF4081"/>
+            <circle cx="88" cy="34" r="16" fill="#FFF3E0"/>
+            <circle cx="72" cy="21" r="16" fill="#D81B60"/>
+            <polygon points="58,10 63,2 72,8 81,2 86,10" fill="#FFD54F" stroke="#FF6F00" stroke-width="1.2"/>
+            <rect x="42" y="40" width="60" height="7" rx="3.5" fill="#FFD54F"/>
+            <rect x="50" y="60" width="44" height="15" rx="7" fill="#880E4F"/>
+            <text x="72" y="70" text-anchor="middle" fill="#FFD54F" font-size="8" font-weight="900">ROYAL</text>
+          </svg>
+        `
+      };
+      return arts[planId] || arts.norm_1day_500;
+    }
+
     function renderPlans() {
       const container = document.getElementById('plans-container');
       const plans = PLANS_DATA[currentPlanCategory] || [];
@@ -2747,6 +2891,10 @@
 
       container.innerHTML = plans.map(plan => {
         const boughtCount = userPackages.filter(p => p.planId === plan.id).length;
+        const isVipCard = currentPlanCategory === 'vip';
+        const cardGradient = isVipCard
+          ? 'from-[#AD1457] via-[#880E4F] to-[#4A072B] border border-amber-300/60'
+          : 'from-[#FF80AB] via-[#EC407A] to-[#AD1457]';
         return `
           <div class="bg-white rounded-3xl p-4 card-shadow border border-pink-100 space-y-3.5">
             <div class="flex items-center justify-between">
@@ -2755,12 +2903,12 @@
             </div>
 
             <div class="flex items-center gap-3.5">
-              <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-br from-[#FF80AB] to-[#AD1457] p-2 flex flex-col items-center justify-center text-white shrink-0 overflow-hidden shadow-sm">
-                <span class="absolute top-1.5 left-1.5 bg-black/40 text-[9px] font-bold px-1.5 py-0.5 rounded-md">
+              <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-br ${cardGradient} p-1.5 flex flex-col items-center justify-between text-white shrink-0 overflow-hidden shadow-sm">
+                <span class="absolute top-1.5 left-1.5 z-10 bg-black/45 backdrop-blur-[2px] text-[9px] font-bold px-1.5 py-0.5 rounded-md">
                   Limit ${boughtCount}/${plan.limit}
                 </span>
-                <i class="fa-solid fa-ice-cream text-3xl mt-2 drop-shadow"></i>
-                <span class="text-[8px] font-bold uppercase tracking-wider mt-1 text-pink-100 text-center leading-tight">${plan.flavor}</span>
+                ${getPlanArtSvg(plan.id)}
+                <span class="text-[8px] font-extrabold uppercase tracking-wider text-pink-100 text-center leading-tight line-clamp-1">${plan.flavor}</span>
               </div>
 
               <div class="flex-1 space-y-1.5 text-xs">
