@@ -120,7 +120,10 @@
             <label class="block text-xs font-bold text-gray-700 mb-1.5 ml-1">Password</label>
             <div class="relative">
               <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#E91E63]"><i class="fa-solid fa-lock"></i></span>
-              <input type="password" id="reg-password" required minlength="4" placeholder="Create login password" class="w-full pl-10 pr-4 py-3 bg-[#FFF5F8] border border-pink-200 rounded-2xl text-sm font-medium focus:outline-none focus:border-[#E91E63]" />
+              <input type="password" id="reg-password" required minlength="4" placeholder="Create login password" class="w-full pl-10 pr-11 py-3 bg-[#FFF5F8] border border-pink-200 rounded-2xl text-sm font-medium focus:outline-none focus:border-[#E91E63]" />
+              <button type="button" onclick="toggleSecretVisibility('reg-password', this)" aria-label="Toggle Password Visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#E91E63] p-1">
+                <i class="fa-solid fa-eye text-sm"></i>
+              </button>
             </div>
           </div>
 
@@ -128,7 +131,10 @@
             <label class="block text-xs font-bold text-gray-700 mb-1.5 ml-1">Withdrawal PIN</label>
             <div class="relative">
               <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#E91E63]"><i class="fa-solid fa-key"></i></span>
-              <input type="password" id="reg-pin" required maxlength="6" minlength="4" inputmode="numeric" placeholder="Set withdrawal PIN (4-6 digits)" class="w-full pl-10 pr-4 py-3 bg-[#FFF5F8] border border-pink-200 rounded-2xl text-sm font-medium focus:outline-none focus:border-[#E91E63]" />
+              <input type="password" id="reg-pin" required maxlength="6" minlength="4" inputmode="numeric" placeholder="Set withdrawal PIN (4-6 digits)" class="w-full pl-10 pr-11 py-3 bg-[#FFF5F8] border border-pink-200 rounded-2xl text-sm font-medium focus:outline-none focus:border-[#E91E63]" />
+              <button type="button" onclick="toggleSecretVisibility('reg-pin', this)" aria-label="Toggle PIN Visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#E91E63] p-1">
+                <i class="fa-solid fa-eye text-sm"></i>
+              </button>
             </div>
           </div>
 
@@ -160,11 +166,20 @@
             <label class="block text-xs font-bold text-gray-700 mb-1.5 ml-1">Password</label>
             <div class="relative">
               <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#E91E63]"><i class="fa-solid fa-lock"></i></span>
-              <input type="password" id="login-password" required placeholder="Enter your password" class="w-full pl-10 pr-4 py-3 bg-[#FFF5F8] border border-pink-200 rounded-2xl text-sm font-medium focus:outline-none focus:border-[#E91E63]" />
+              <input type="password" id="login-password" required placeholder="Enter your password" class="w-full pl-10 pr-11 py-3 bg-[#FFF5F8] border border-pink-200 rounded-2xl text-sm font-medium focus:outline-none focus:border-[#E91E63]" />
+              <button type="button" onclick="toggleSecretVisibility('login-password', this)" aria-label="Toggle Password Visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#E91E63] p-1">
+                <i class="fa-solid fa-eye text-sm"></i>
+              </button>
             </div>
           </div>
 
-          <button type="submit" id="btn-login-submit" class="w-full py-3.5 rounded-full pink-btn-gradient text-white font-bold text-sm tracking-wide flex items-center justify-center gap-2 mt-2 active:scale-[0.98] transition-transform">
+          <div class="flex items-center justify-end -mt-1">
+            <button type="button" onclick="openForgotPasswordModal()" class="text-xs font-extrabold text-[#E91E63] hover:underline">
+              Forgot Password?
+            </button>
+          </div>
+
+          <button type="submit" id="btn-login-submit" class="w-full py-3.5 rounded-full pink-btn-gradient text-white font-bold text-sm tracking-wide flex items-center justify-center gap-2 mt-1 active:scale-[0.98] transition-transform">
             <span>Login</span>
             <i class="fa-solid fa-right-to-bracket"></i>
           </button>
@@ -1149,7 +1164,10 @@
               <label class="block text-xs font-extrabold text-gray-800 mb-1.5">Withdrawal Password</label>
               <div class="relative">
                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#E91E63]"><i class="fa-solid fa-key text-xs"></i></span>
-                <input type="password" id="wd-pin-input" maxlength="6" placeholder="Enter your withdrawal security password" class="w-full pl-10 pr-4 py-3 bg-[#FFF5F8] border border-pink-200 rounded-2xl text-sm font-medium focus:outline-none focus:border-[#E91E63]" />
+                <input type="password" id="wd-pin-input" maxlength="6" placeholder="Enter your withdrawal security password" class="w-full pl-10 pr-11 py-3 bg-[#FFF5F8] border border-pink-200 rounded-2xl text-sm font-medium focus:outline-none focus:border-[#E91E63]" />
+                <button type="button" onclick="toggleSecretVisibility('wd-pin-input', this)" aria-label="Toggle Withdrawal PIN Visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#E91E63] p-1">
+                  <i class="fa-solid fa-eye text-sm"></i>
+                </button>
               </div>
             </div>
 
@@ -1643,6 +1661,47 @@
           Done
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal (Direct Reset without OTP) -->
+  <div id="forgot-password-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-[2px] z-[64] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[380px] rounded-3xl p-5 shadow-2xl border border-pink-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-black text-gray-900">Forgot Password</h3>
+          <p class="text-[11px] text-gray-500">Enter registered mobile number &amp; new password</p>
+        </div>
+        <button type="button" onclick="closeForgotPasswordModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <form id="forgot-password-form" onsubmit="handleResetPassword(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1 ml-1">Mobile Number</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#E91E63] font-bold text-sm">+91</span>
+            <input type="tel" id="fp-phone" required maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full pl-12 pr-4 py-2.5 bg-[#FFF5F8] border border-pink-200 rounded-2xl text-sm font-medium focus:outline-none focus:border-[#E91E63]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1 ml-1">New Password</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#E91E63]"><i class="fa-solid fa-lock text-xs"></i></span>
+            <input type="password" id="fp-new-password" required minlength="4" placeholder="Enter new password" class="w-full pl-10 pr-11 py-2.5 bg-[#FFF5F8] border border-pink-200 rounded-2xl text-sm font-medium focus:outline-none focus:border-[#E91E63]" />
+            <button type="button" onclick="toggleSecretVisibility('fp-new-password', this)" aria-label="Toggle New Password Visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#E91E63] p-1">
+              <i class="fa-solid fa-eye text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-fp-submit" class="w-full py-3 rounded-full pink-btn-gradient text-white font-extrabold text-xs tracking-wide flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+          <span>Save New Password</span>
+          <i class="fa-solid fa-check"></i>
+        </button>
+      </form>
     </div>
   </div>
 
@@ -2557,6 +2616,95 @@
           navigateTo('recharge');
           openIncompleteTransactionModal(pending);
         }
+      }
+    }
+
+    function toggleSecretVisibility(inputId, btnEl) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const icon = btnEl ? btnEl.querySelector('i') : null;
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        if (icon) {
+          icon.classList.remove('fa-eye');
+          icon.classList.add('fa-eye-slash');
+        }
+      } else {
+        inp.type = 'password';
+        if (icon) {
+          icon.classList.remove('fa-eye-slash');
+          icon.classList.add('fa-eye');
+        }
+      }
+    }
+
+    function openForgotPasswordModal() {
+      const loginPhone = (document.getElementById('login-phone')?.value || '').trim();
+      const fpPhone = document.getElementById('fp-phone');
+      const fpPass = document.getElementById('fp-new-password');
+      if (fpPhone) fpPhone.value = loginPhone;
+      if (fpPass) {
+        fpPass.value = '';
+        fpPass.type = 'password';
+      }
+      const fpEye = document.querySelector('#forgot-password-modal button[onclick*="fp-new-password"] i');
+      if (fpEye) {
+        fpEye.classList.remove('fa-eye-slash');
+        fpEye.classList.add('fa-eye');
+      }
+      document.getElementById('forgot-password-modal').classList.remove('hidden');
+    }
+
+    function closeForgotPasswordModal() {
+      document.getElementById('forgot-password-modal').classList.add('hidden');
+    }
+
+    async function handleResetPassword(e) {
+      e.preventDefault();
+      const phone = document.getElementById('fp-phone').value.trim();
+      const newPassword = document.getElementById('fp-new-password').value.trim();
+
+      if (!/^\d{10}$/.test(phone)) {
+        return showToast('10-digit valid mobile number dalein', 'error');
+      }
+      if (newPassword.length < 4) {
+        return showToast('New password kam se kam 4 characters ka ho', 'error');
+      }
+
+      const btn = document.getElementById('btn-fp-submit');
+      const oldHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>Saving...</span><i class="fa-solid fa-spinner fa-spin"></i>';
+
+      try {
+        const map = getAllCustomersMap();
+        let customer = await fetchCustomerFromFirestore(phone);
+        if (!customer) customer = map[phone];
+
+        if (!customer) {
+          return showToast('Ye mobile number registered nahi hai!', 'error');
+        }
+
+        customer.password = newPassword;
+        map[phone] = customer;
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(map));
+
+        if (customer.customerId) {
+          await db.collection('customers').doc(customer.customerId).set({
+            password: newPassword,
+            updated_at: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+        }
+
+        closeForgotPasswordModal();
+        document.getElementById('login-phone').value = phone;
+        document.getElementById('login-password').value = '';
+        showToast('New password set ho gaya! Ab login karein.', 'success');
+      } catch (err) {
+        showToast(err.message || 'Password update nahi ho paya', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = oldHtml;
       }
     }
 
