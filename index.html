@@ -2866,7 +2866,7 @@
         vip_10000: './images/plan-10000.png'
       };
       const imgSrc = fileMap[planId] || './images/plan-500.png';
-      return `<img src="${imgSrc}" alt="${planId}" class="w-16 h-16 mt-2 rounded-xl object-cover shadow-md border border-white/40" onerror="this.style.display='none'" />`;
+      return `<img src="${imgSrc}" alt="${planId}" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" onerror="this.style.display='none'" />`;
     }
 
     function renderPlans() {
@@ -2888,12 +2888,13 @@
             </div>
 
             <div class="flex items-center gap-3.5">
-              <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-br ${cardGradient} p-1.5 flex flex-col items-center justify-between text-white shrink-0 overflow-hidden shadow-sm">
-                <span class="absolute top-1.5 left-1.5 z-10 bg-black/45 backdrop-blur-[2px] text-[9px] font-bold px-1.5 py-0.5 rounded-md">
+              <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-br ${cardGradient} flex flex-col items-center justify-between text-white shrink-0 overflow-hidden shadow-sm">
+                ${getPlanArtSvg(plan.id)}
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25 pointer-events-none"></div>
+                <span class="relative z-10 mt-1.5 ml-1.5 self-start bg-black/50 backdrop-blur-[2px] text-[9px] font-bold px-1.5 py-0.5 rounded-md">
                   Limit ${boughtCount}/${plan.limit}
                 </span>
-                ${getPlanArtSvg(plan.id)}
-                <span class="text-[8px] font-extrabold uppercase tracking-wider text-pink-100 text-center leading-tight line-clamp-1">${plan.flavor}</span>
+                <span class="relative z-10 w-full px-1.5 py-1 bg-black/45 text-[8px] font-extrabold uppercase tracking-wider text-white text-center leading-tight line-clamp-1">${plan.flavor}</span>
               </div>
 
               <div class="flex-1 space-y-1.5 text-xs">
