@@ -2888,13 +2888,11 @@
             </div>
 
             <div class="flex items-center gap-3.5">
-              <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-br ${cardGradient} flex flex-col items-center justify-between text-white shrink-0 overflow-hidden shadow-sm">
+              <div class="relative w-24 h-24 rounded-2xl bg-gradient-to-br ${cardGradient} flex flex-col items-start justify-start text-white shrink-0 overflow-hidden shadow-sm">
                 ${getPlanArtSvg(plan.id)}
-                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25 pointer-events-none"></div>
-                <span class="relative z-10 mt-1.5 ml-1.5 self-start bg-black/50 backdrop-blur-[2px] text-[9px] font-bold px-1.5 py-0.5 rounded-md">
+                <span class="relative z-10 mt-1.5 ml-1.5 self-start bg-black/45 backdrop-blur-[2px] text-[9px] font-bold px-1.5 py-0.5 rounded-md">
                   Limit ${boughtCount}/${plan.limit}
                 </span>
-                <span class="relative z-10 w-full px-1.5 py-1 bg-black/45 text-[8px] font-extrabold uppercase tracking-wider text-white text-center leading-tight line-clamp-1">${plan.flavor}</span>
               </div>
 
               <div class="flex-1 space-y-1.5 text-xs">
