@@ -16,10 +16,6 @@ function getDb() {
 }
 
 export default async function handler(req, res) {
-  if (req.method === 'GET') {
-    return res.status(200).json({ ok: true, warm: true });
-  }
-
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
@@ -52,6 +48,17 @@ export default async function handler(req, res) {
     const origin = req.headers.origin || inferredOrigin || 'https://milkberry-app.vercel.app';
     const returnUrl = `${origin}/?paid_order=${encodeURIComponent(orderId)}`;
 
+    await db.collection('deposits').doc(orderId).set({
+      order_id: orderId,
+      customer_id: cleanCustomerId,
+      customer_name: String(customerName || 'Member'),
+      customer_phone: String(customerPhone || ''),
+      amount: numAmount,
+      status: 'PENDING',
+      return_url: returnUrl,
+      created_at: admin.firestore.FieldValue.serverTimestamp()
+    });
+
     const payloadObj = {
       ...(merchantId ? { merchant_id: merchantId } : {}),
       order_id: orderId,
@@ -68,19 +75,7 @@ export default async function handler(req, res) {
       .update(rawBody)
       .digest('hex');
 
-    // Firestore write aur SunPay gateway call ek saath chalao
-    const dbWritePromise = db.collection('deposits').doc(orderId).set({
-      order_id: orderId,
-      customer_id: cleanCustomerId,
-      customer_name: String(customerName || 'Member'),
-      customer_phone: String(customerPhone || ''),
-      amount: numAmount,
-      status: 'PENDING',
-      return_url: returnUrl,
-      created_at: admin.firestore.FieldValue.serverTimestamp()
-    });
-
-    const gatewayFetchPromise = fetch(payinUrl, {
+    const response = await fetch(payinUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -90,7 +85,6 @@ export default async function handler(req, res) {
       body: rawBody
     });
 
-    const [, response] = await Promise.all([dbWritePromise, gatewayFetchPromise]);
     const data = await response.json().catch(() => ({}));
 
     const paymentUrl =
@@ -107,12 +101,11 @@ export default async function handler(req, res) {
       data?.data?.url;
 
     if (!response.ok || !paymentUrl) {
-      db.collection('deposits').doc(orderId).update({
+      await db.collection('deposits').doc(orderId).update({
         status: 'FAILED_INIT',
         gateway_error: data.message || data.error || 'No payment URL',
         updated_at: admin.firestore.FieldValue.serverTimestamp()
-      }).catch(() => {});
-
+      });
       return res.status(400).json({
         error: data.message || data.error || 'Gateway did not return a payment URL',
         details: data
