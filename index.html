@@ -976,6 +976,16 @@
                 <i class="fa-solid fa-caret-right text-sm text-gray-400"></i>
               </button>
 
+              <button type="button" onclick="openResetPinModal()" class="w-full py-3.5 px-1 flex items-center justify-between text-left active:bg-pink-50/50 rounded-xl">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-[#FCE4EC] text-[#E91E63] flex items-center justify-center">
+                    <i class="fa-solid fa-key text-sm"></i>
+                  </div>
+                  <span class="text-xs font-extrabold text-gray-800">Reset Withdrawal PIN</span>
+                </div>
+                <i class="fa-solid fa-caret-right text-sm text-gray-400"></i>
+              </button>
+
               <button type="button" onclick="handleLogout()" class="w-full py-3.5 px-1 flex items-center justify-between text-left active:bg-red-50/60 rounded-xl">
                 <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-xl bg-red-50 text-red-500 flex items-center justify-center">
@@ -1104,21 +1114,7 @@
             <p id="wd-avail-bal" class="text-3xl font-black mt-1.5">₹0.00</p>
           </div>
 
-          <div id="wd-vip-lock-card" class="bg-gradient-to-r from-[#880E4F] via-[#AD1457] to-[#E91E63] rounded-3xl p-4 text-white shadow-md border border-amber-300/50 space-y-3">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-amber-400 text-gray-900 flex items-center justify-center text-lg shrink-0">
-                <i class="fa-solid fa-lock"></i>
-              </div>
-              <div>
-                <p class="text-xs font-black tracking-wide text-amber-200"><i class="fa-solid fa-lock"></i> VIP WITHDRAWAL SECURITY LOCK</p>
-                <p class="text-[11px] text-pink-100 mt-0.5 leading-snug">A VIP Pass is required to withdraw. Recharge ₹800 to unlock withdrawals.</p>
-              </div>
-            </div>
-            <button type="button" onclick="openVipSecurityLockModal()" class="w-full py-2.5 px-4 rounded-2xl gold-btn-gradient text-gray-900 font-black text-xs flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.98] transition-transform">
-              <i class="fa-solid fa-crown shrink-0"></i>
-              <span>Purchase VIP Priority Pass (₹800)</span>
-            </button>
-          </div>
+
 
           <div class="bg-white rounded-3xl p-4 card-shadow border border-pink-100 space-y-4">
             <div class="flex items-center justify-between">
@@ -1171,8 +1167,19 @@
               </div>
             </div>
 
-            <button type="button" id="wd-submit-btn" onclick="processWithdrawal()" class="w-full py-3.5 px-4 rounded-2xl gold-btn-gradient text-gray-900 font-black text-xs flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.98] transition-transform">
-              <span id="wd-submit-label" class="whitespace-nowrap">Unlock Withdrawals (Purchase VIP Pass ₹800)</span>
+            <div id="wd-first-deposit-notice" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3 text-[11px] font-bold text-amber-800 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-info text-amber-600 shrink-0"></i>
+                <span>Make your first deposit of ₹800 to activate withdrawals.</span>
+              </div>
+              <button type="button" onclick="selectRechargeAmount(800); navigateTo('recharge');" class="bg-[#E91E63] text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shrink-0">
+                Deposit ₹800
+              </button>
+            </div>
+
+            <button type="button" id="wd-submit-btn" onclick="processWithdrawal()" class="w-full py-3.5 px-4 rounded-full pink-btn-gradient text-white font-extrabold text-sm flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.98] transition-transform">
+              <i class="fa-solid fa-paper-plane shrink-0"></i>
+              <span id="wd-submit-label" class="whitespace-nowrap">Submit Withdrawal Request</span>
             </button>
           </div>
 
@@ -1702,6 +1709,82 @@
           <i class="fa-solid fa-check"></i>
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- Reset Withdrawal PIN Modal -->
+  <div id="reset-pin-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-[2px] z-[64] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[380px] rounded-3xl p-5 shadow-2xl border border-pink-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-black text-gray-900">Reset Withdrawal PIN</h3>
+          <p class="text-[11px] text-gray-500">Set a new 4-6 digit withdrawal security PIN</p>
+        </div>
+        <button type="button" onclick="closeResetPinModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <form id="reset-pin-form" onsubmit="handleResetWithdrawalPin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1 ml-1">New Withdrawal PIN</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#E91E63]"><i class="fa-solid fa-key text-xs"></i></span>
+            <input type="password" id="rp-new-pin" required maxlength="6" minlength="4" inputmode="numeric" placeholder="Enter new PIN (4-6 digits)" class="w-full pl-10 pr-11 py-2.5 bg-[#FFF5F8] border border-pink-200 rounded-2xl text-sm font-medium focus:outline-none focus:border-[#E91E63]" />
+            <button type="button" onclick="toggleSecretVisibility('rp-new-pin', this)" aria-label="Toggle New PIN Visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#E91E63] p-1">
+              <i class="fa-solid fa-eye text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1 ml-1">Confirm Withdrawal PIN</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#E91E63]"><i class="fa-solid fa-shield-halved text-xs"></i></span>
+            <input type="password" id="rp-confirm-pin" required maxlength="6" minlength="4" inputmode="numeric" placeholder="Confirm new PIN" class="w-full pl-10 pr-11 py-2.5 bg-[#FFF5F8] border border-pink-200 rounded-2xl text-sm font-medium focus:outline-none focus:border-[#E91E63]" />
+            <button type="button" onclick="toggleSecretVisibility('rp-confirm-pin', this)" aria-label="Toggle Confirm PIN Visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#E91E63] p-1">
+              <i class="fa-solid fa-eye text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-rp-submit" class="w-full py-3 rounded-full pink-btn-gradient text-white font-extrabold text-xs tracking-wide flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+          <span>Update Withdrawal PIN</span>
+          <i class="fa-solid fa-check"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- First Deposit 800 Required Modal -->
+  <div id="first-deposit-800-modal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-[2px] z-[64] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[365px] rounded-[28px] overflow-hidden shadow-2xl border border-pink-100 text-center">
+      <div class="pink-gradient pt-5 pb-5 px-5 text-white relative">
+        <button type="button" onclick="closeFirstDeposit800Modal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center absolute top-3.5 right-3.5 active:scale-90">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-white text-[#E91E63] flex items-center justify-center text-xl shadow-md mb-2">
+          <i class="fa-solid fa-wallet"></i>
+        </div>
+        <h3 class="text-base font-black tracking-tight">First Deposit Required</h3>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-sm font-extrabold text-gray-900 leading-snug">
+          Make your first deposit of ₹800
+        </p>
+        <p class="text-xs text-gray-500 leading-relaxed">
+          To withdraw funds, you need to complete a minimum first deposit of <strong class="text-[#E91E63]">₹800</strong> in your account.
+        </p>
+        <div class="space-y-2 pt-1">
+          <button type="button" onclick="goToFirstDeposit800()" class="w-full py-3.5 px-4 rounded-2xl pink-btn-gradient text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-transform">
+            <i class="fa-solid fa-bolt text-amber-300"></i>
+            <span>Make Your First Deposit ₹800</span>
+          </button>
+          <button type="button" onclick="closeFirstDeposit800Modal()" class="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-600">
+            Cancel
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -3344,23 +3427,97 @@
       `).join('');
     }
 
+    function hasCompleted800Deposit(cust) {
+      if (!cust) return false;
+      if (Number(cust.rechargeBalance || 0) >= 800 || Number(cust.totalInvested || 0) >= 800) return true;
+      if ((cust.vipLevel || 0) >= 1 || cust.hasVipPass) return true;
+      const verifiedRecharges = (cust.ledger || [])
+        .filter(i => i.category === 'recharge' && String(i.type || '').toUpperCase() !== 'CANCELLED')
+        .reduce((sum, i) => sum + Number(i.amount || 0), 0);
+      return verifiedRecharges >= 800;
+    }
+
     function renderWithdrawVipLockState() {
-      const lockCard = document.getElementById('wd-vip-lock-card');
+      const noticeEl = document.getElementById('wd-first-deposit-notice');
       const submitBtn = document.getElementById('wd-submit-btn');
       const submitLbl = document.getElementById('wd-submit-label');
-      const hasVipPass = Boolean(currentCustomer && ((currentCustomer.vipLevel || 0) >= 1 || currentCustomer.hasVipPass));
+      const eligible = hasCompleted800Deposit(currentCustomer);
 
-      if (lockCard) {
-        lockCard.classList.toggle('hidden', hasVipPass);
+      if (noticeEl) {
+        noticeEl.classList.toggle('hidden', eligible);
       }
       if (submitBtn && submitLbl) {
-        if (hasVipPass) {
-          submitBtn.className = 'w-full py-3.5 px-4 rounded-full pink-btn-gradient text-white font-extrabold text-sm flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.98] transition-transform';
-          submitLbl.innerHTML = '<i class="fa-solid fa-paper-plane shrink-0"></i><span>Submit Withdrawal Request</span>';
-        } else {
-          submitBtn.className = 'w-full py-3.5 px-4 rounded-2xl gold-btn-gradient text-gray-900 font-black text-xs flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.98] transition-transform';
-          submitLbl.innerHTML = '<i class="fa-solid fa-crown shrink-0"></i><span>Unlock Withdrawals (Purchase VIP Pass ₹800)</span>';
+        submitBtn.className = 'w-full py-3.5 px-4 rounded-full pink-btn-gradient text-white font-extrabold text-sm flex items-center justify-center gap-2 whitespace-nowrap active:scale-[0.98] transition-transform';
+        submitLbl.textContent = 'Submit Withdrawal Request';
+      }
+    }
+
+    function openFirstDeposit800Modal() {
+      document.getElementById('first-deposit-800-modal').classList.remove('hidden');
+    }
+
+    function closeFirstDeposit800Modal() {
+      document.getElementById('first-deposit-800-modal').classList.add('hidden');
+    }
+
+    function goToFirstDeposit800() {
+      closeFirstDeposit800Modal();
+      selectRechargeAmount(800);
+      navigateTo('recharge');
+      showToast('Make your first deposit of ₹800 to withdraw.', 'info');
+    }
+
+    function openResetPinModal() {
+      if (!currentCustomer) return;
+      const newPinEl = document.getElementById('rp-new-pin');
+      const confPinEl = document.getElementById('rp-confirm-pin');
+      if (newPinEl) { newPinEl.value = ''; newPinEl.type = 'password'; }
+      if (confPinEl) { confPinEl.value = ''; confPinEl.type = 'password'; }
+      document.querySelectorAll('#reset-pin-modal button[onclick*="toggleSecretVisibility"] i').forEach(ic => {
+        ic.classList.remove('fa-eye-slash');
+        ic.classList.add('fa-eye');
+      });
+      document.getElementById('reset-pin-modal').classList.remove('hidden');
+    }
+
+    function closeResetPinModal() {
+      document.getElementById('reset-pin-modal').classList.add('hidden');
+    }
+
+    async function handleResetWithdrawalPin(e) {
+      e.preventDefault();
+      if (!currentCustomer) return;
+      const newPin = document.getElementById('rp-new-pin').value.trim();
+      const confirmPin = document.getElementById('rp-confirm-pin').value.trim();
+
+      if (!/^\d{4,6}$/.test(newPin)) {
+        return showToast('Withdrawal PIN must be 4 to 6 digits', 'error');
+      }
+      if (newPin !== confirmPin) {
+        return showToast('New PIN and Confirm PIN do not match!', 'error');
+      }
+
+      const btn = document.getElementById('btn-rp-submit');
+      const oldHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>Saving...</span><i class="fa-solid fa-spinner fa-spin"></i>';
+
+      try {
+        currentCustomer.withdrawalPin = newPin;
+        saveCurrentCustomerState();
+        if (currentCustomer.customerId) {
+          await db.collection('customers').doc(currentCustomer.customerId).set({
+            withdrawal_pin: newPin,
+            updated_at: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
         }
+        closeResetPinModal();
+        showToast('New Withdrawal PIN saved successfully!', 'success');
+      } catch (err) {
+        showToast(err.message || 'Could not update Withdrawal PIN', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = oldHtml;
       }
     }
 
@@ -3890,9 +4047,15 @@
     async function processWithdrawal() {
       if (!currentCustomer) return;
 
-      const hasVipPass = Boolean((currentCustomer.vipLevel || 0) >= 1 || currentCustomer.hasVipPass);
-      if (!hasVipPass) {
-        return unlockVipPriorityPass();
+      const amount = Number(document.getElementById('wd-amount-input').value);
+      if (!amount || amount < 100 || amount > 50000) {
+        return showToast('Withdrawal amount must be between ₹100 and ₹50,000', 'error');
+      }
+
+      if (!hasCompleted800Deposit(currentCustomer)) {
+        showToast('Make your first deposit of ₹800', 'error');
+        openFirstDeposit800Modal();
+        return;
       }
 
       const b = currentCustomer.bankDetails || {};
@@ -3903,12 +4066,7 @@
         return showToast('Please enter your Name and UPI ID first!', 'error');
       }
 
-      const amount = Number(document.getElementById('wd-amount-input').value);
       const pin = document.getElementById('wd-pin-input').value.trim();
-
-      if (!amount || amount < 100 || amount > 50000) {
-        return showToast('Withdrawal amount must be between ₹100 and ₹50,000', 'error');
-      }
       if (amount > (currentCustomer.activeBalance || 0)) {
         return showToast('Insufficient Withdrawable Balance!', 'error');
       }
