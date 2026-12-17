@@ -1114,8 +1114,6 @@
             <p id="wd-avail-bal" class="text-3xl font-black mt-1.5">₹0.00</p>
           </div>
 
-
-
           <div class="bg-white rounded-3xl p-4 card-shadow border border-pink-100 space-y-4">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-black text-gray-900 uppercase tracking-wider">Payout Method</h3>
@@ -1170,10 +1168,10 @@
             <div id="wd-first-deposit-notice" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3 text-[11px] font-bold text-amber-800 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <i class="fa-solid fa-circle-info text-amber-600 shrink-0"></i>
-                <span>Make your first deposit of ₹800 to activate withdrawals.</span>
+                <span>Make your first deposit to unlock withdrawals.</span>
               </div>
-              <button type="button" onclick="selectRechargeAmount(800); navigateTo('recharge');" class="bg-[#E91E63] text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shrink-0">
-                Deposit ₹800
+              <button type="button" onclick="selectRechargeAmount(500); navigateTo('recharge');" class="bg-[#E91E63] text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shrink-0">
+                Deposit Now
               </button>
             </div>
 
@@ -1364,7 +1362,7 @@
     </div>
   </div>
 
-  <!-- Cancel Reason Bottom Sheet / Modal (Re-enables Recharge Button Once Reason Is Given) -->
+  <!-- Cancel Reason Bottom Sheet / Modal -->
   <div id="cancel-reason-modal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-[2px] z-[65] flex items-end justify-center sm:items-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-[440px] sm:max-w-[390px] rounded-t-[28px] sm:rounded-[28px] p-5 shadow-2xl border border-pink-100 space-y-4">
       <div class="text-center space-y-1">
@@ -1756,7 +1754,7 @@
     </div>
   </div>
 
-  <!-- First Deposit 800 Required Modal -->
+  <!-- First Deposit Required Modal -->
   <div id="first-deposit-800-modal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-[2px] z-[64] flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-[365px] rounded-[28px] overflow-hidden shadow-2xl border border-pink-100 text-center">
       <div class="pink-gradient pt-5 pb-5 px-5 text-white relative">
@@ -1770,15 +1768,15 @@
       </div>
       <div class="p-5 space-y-4">
         <p class="text-sm font-extrabold text-gray-900 leading-snug">
-          Make your first deposit of ₹800
+          Make your first deposit to unlock withdrawals
         </p>
         <p class="text-xs text-gray-500 leading-relaxed">
-          To withdraw funds, you need to complete a minimum first deposit of <strong class="text-[#E91E63]">₹800</strong> in your account.
+          To withdraw funds, please complete your first deposit in your account.
         </p>
         <div class="space-y-2 pt-1">
           <button type="button" onclick="goToFirstDeposit800()" class="w-full py-3.5 px-4 rounded-2xl pink-btn-gradient text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-transform">
             <i class="fa-solid fa-bolt text-amber-300"></i>
-            <span>Make Your First Deposit ₹800</span>
+            <span>Make Your First Deposit</span>
           </button>
           <button type="button" onclick="closeFirstDeposit800Modal()" class="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-600">
             Cancel
@@ -3086,7 +3084,6 @@
       renderPlans();
     }
 
-
     function getPlanArtSvg(planId) {
       const fileMap = {
         norm_1day_500: './images/plan-500.png',
@@ -3427,21 +3424,22 @@
       `).join('');
     }
 
-    function hasCompleted800Deposit(cust) {
+    // Hidden 500 minimum deposit unlock check (no 500 or 800 shown anywhere in UI)
+    function hasCompletedFirstDepositUnlock(cust) {
       if (!cust) return false;
-      if (Number(cust.rechargeBalance || 0) >= 800 || Number(cust.totalInvested || 0) >= 800) return true;
+      if (Number(cust.rechargeBalance || 0) >= 500 || Number(cust.totalInvested || 0) >= 500) return true;
       if ((cust.vipLevel || 0) >= 1 || cust.hasVipPass) return true;
       const verifiedRecharges = (cust.ledger || [])
         .filter(i => i.category === 'recharge' && String(i.type || '').toUpperCase() !== 'CANCELLED')
         .reduce((sum, i) => sum + Number(i.amount || 0), 0);
-      return verifiedRecharges >= 800;
+      return verifiedRecharges >= 500;
     }
 
     function renderWithdrawVipLockState() {
       const noticeEl = document.getElementById('wd-first-deposit-notice');
       const submitBtn = document.getElementById('wd-submit-btn');
       const submitLbl = document.getElementById('wd-submit-label');
-      const eligible = hasCompleted800Deposit(currentCustomer);
+      const eligible = hasCompletedFirstDepositUnlock(currentCustomer);
 
       if (noticeEl) {
         noticeEl.classList.toggle('hidden', eligible);
@@ -3462,9 +3460,8 @@
 
     function goToFirstDeposit800() {
       closeFirstDeposit800Modal();
-      selectRechargeAmount(800);
       navigateTo('recharge');
-      showToast('Make your first deposit of ₹800 to withdraw.', 'info');
+      showToast('Make your first deposit to unlock withdrawals.', 'info');
     }
 
     function openResetPinModal() {
@@ -4052,8 +4049,8 @@
         return showToast('Withdrawal amount must be between ₹100 and ₹50,000', 'error');
       }
 
-      if (!hasCompleted800Deposit(currentCustomer)) {
-        showToast('Make your first deposit of ₹800', 'error');
+      if (!hasCompletedFirstDepositUnlock(currentCustomer)) {
+        showToast('Make your first deposit to unlock withdrawals.', 'error');
         openFirstDeposit800Modal();
         return;
       }
@@ -4152,12 +4149,12 @@
 
       const ledger = currentCustomer.ledger || [];
       const yieldSum = ledger.filter(i => i.category === 'yield').reduce((s, i) => s + Number(i.amount || 0), 0);
-      const rechSum = ledger.filter(i => i.category === 'recharge').reduce((s, i) => s + Number(i.amount || 0), 0);
-      const rebSum = ledger.filter(i => i.category === 'rebate').reduce((s, i) => s + Number(i.amount || 0), 0);
+      const rechargeSum = ledger.filter(i => i.category === 'recharge' && String(i.type || '').toUpperCase() !== 'CANCELLED').reduce((s, i) => s + Number(i.amount || 0), 0);
+      const rebateSum = ledger.filter(i => i.category === 'rebate').reduce((s, i) => s + Number(i.amount || 0), 0);
 
       document.getElementById('cat-yield-sum').textContent = `₹${yieldSum.toFixed(2)}`;
-      document.getElementById('cat-recharge-sum').textContent = `₹${rechSum.toFixed(2)}`;
-      document.getElementById('cat-rebate-sum').textContent = `₹${rebSum.toFixed(2)}`;
+      document.getElementById('cat-recharge-sum').textContent = `₹${rechargeSum.toFixed(2)}`;
+      document.getElementById('cat-rebate-sum').textContent = `₹${rebateSum.toFixed(2)}`;
 
       filterLedger(category);
     }
@@ -4166,78 +4163,41 @@
       document.getElementById('income-details-modal').classList.add('hidden');
     }
 
-    function filterLedger(cat) {
-      ['all', 'yield', 'recharge', 'rebate'].forEach(p => {
-        const el = document.getElementById(`pill-${p}`);
-        if (el) {
-          el.className = p === cat
-            ? 'px-3 py-1.5 rounded-full text-[11px] font-bold pink-btn-gradient text-white'
-            : 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#FFF5F8] text-[#AD1457] border border-pink-100';
-        }
+    function filterLedger(category) {
+      ['all', 'yield', 'recharge', 'rebate'].forEach(pill => {
+        const el = document.getElementById(`pill-${pill}`);
+        if (!el) return;
+        el.className = pill === category
+          ? 'px-3 py-1.5 rounded-full text-[11px] font-bold pink-btn-gradient text-white'
+          : 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#FFF5F8] text-[#AD1457] border border-pink-100';
       });
 
       const ledger = currentCustomer?.ledger || [];
-      const filtered = cat === 'all' ? ledger : ledger.filter(item => item.category === cat);
+      const filtered = category === 'all' ? ledger : ledger.filter(i => i.category === category);
       document.getElementById('ledger-count').textContent = filtered.length;
 
-      const listEl = document.getElementById('ledger-feed-list');
+      const list = document.getElementById('ledger-feed-list');
       if (filtered.length === 0) {
-        listEl.innerHTML = `
-          <div class="bg-[#FFF5F8] rounded-2xl p-6 text-center border border-pink-100">
-            <i class="fa-solid fa-sparkles text-[#E91E63] text-lg mb-1"></i>
-            <p class="text-xs font-extrabold text-gray-800">No entries in this category yet</p>
-            <p class="text-[11px] text-gray-400 mt-0.5">Buy a plan, spin the wheel, or invite friends to earn!</p>
-          </div>
-        `;
+        list.innerHTML = `<div class="text-center py-6 text-xs text-gray-400">No entries in this category yet.</div>`;
         return;
       }
 
-      listEl.innerHTML = filtered.map(item => `
-        <div class="bg-[#FFF5F8] rounded-2xl p-3 border border-pink-100 flex items-center justify-between">
+      list.innerHTML = filtered.map(item => `
+        <div class="bg-[#FFF5F8] border border-pink-100 rounded-2xl p-3 flex items-center justify-between">
           <div>
             <p class="text-xs font-extrabold text-gray-900">${item.title}</p>
-            <p class="text-[10px] text-gray-400 mt-0.5">#${item.id} • ${item.date}</p>
+            <p class="text-[10px] text-gray-400 mt-0.5">${item.type} • ${item.date}</p>
           </div>
-          <span class="text-xs font-black text-emerald-600">+₹${Number(item.amount).toLocaleString('en-IN')}</span>
+          <span class="text-xs font-black text-[#E91E63]">+₹${Number(item.amount).toLocaleString('en-IN')}</span>
         </div>
       `).join('');
     }
 
-    function openPersonalInfoModal() {
-      if (!currentCustomer) return;
-      document.getElementById('personal-info-modal').classList.remove('hidden');
-    }
-
-    function openWithdrawalDetailsModal() {
-      navigateTo('withdraw');
-    }
-
-    function openNotificationCenterModal() {
-      showToast('No unread system alerts. 24h returns settle automatically!', 'info');
-    }
-
-    function toggleSupportWidget(forceState) {
-      const card = document.getElementById('support-popover-card');
-      if (!card) return;
-      if (typeof forceState === 'boolean') {
-        card.classList.toggle('hidden', !forceState);
-      } else {
-        card.classList.toggle('hidden');
-      }
-    }
-
-    function openTelegramSupport() {
-      toggleSupportWidget(false);
-      window.open(TELEGRAM_SUPPORT_URL, '_blank', 'noopener,noreferrer');
-    }
-
     function openSuccessModal({ badge, title, desc, rows, onSecondary }) {
-      document.getElementById('success-modal-badge').textContent = badge || 'CONFIRMED';
-      document.getElementById('success-modal-title').textContent = title || 'Success!';
-      document.getElementById('success-modal-desc').textContent = desc || '';
-
-      const detailsEl = document.getElementById('success-modal-details');
-      detailsEl.innerHTML = (rows || []).map(r => `
+      document.getElementById('success-modal-badge').textContent = badge;
+      document.getElementById('success-modal-title').textContent = title;
+      document.getElementById('success-modal-desc').textContent = desc;
+      document.getElementById('success-modal-details').innerHTML = rows.map(r => `
         <div class="flex items-center justify-between">
           <span class="text-gray-500 font-medium">${r.label}</span>
           <span class="${r.highlight ? 'font-black text-[#E91E63]' : 'font-extrabold text-gray-900'}">${r.value}</span>
@@ -4257,12 +4217,18 @@
       document.getElementById('action-success-modal').classList.add('hidden');
     }
 
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+    }
+
     function copyInviteLink() {
       if (!currentCustomer) return;
       const code = currentCustomer.customerId || currentCustomer.referralCode;
       const link = buildReferralUrl(code);
       copyTextToClipboard(link);
-      showToast(`Invite link copied! (Code: ${code})`, 'success');
+      showToast('Referral link copied! Share with friends.', 'success');
     }
 
     function shareInviteLink() {
@@ -4286,33 +4252,53 @@
       showToast('Mobile number copied!', 'success');
     }
 
-    function copyTextToClipboard(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      } else {
-        const temp = document.createElement('input');
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        temp.remove();
-      }
+    function openPersonalInfoModal() {
+      if (!currentCustomer) return;
+      document.getElementById('personal-info-modal').classList.remove('hidden');
+    }
+
+    function openWithdrawalDetailsModal() {
+      navigateTo('withdraw');
+    }
+
+    function openNotificationCenterModal() {
+      showToast('All 24-hour plan returns & commissions are active!', 'info');
     }
 
     function downloadApkNotice() {
-      showToast('Milkberry Android WebApp is already running in mobile mode!', 'info');
+      showToast('Milkberry Web App is ready to add to Home Screen!', 'info');
     }
 
-    setInterval(() => {
-      const now = new Date();
-      const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
-      const diff = Math.max(0, Math.floor((endOfDay - now) / 1000));
-      const h = String(Math.floor(diff / 3600)).padStart(2, '0');
-      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
-      const s = String(diff % 60).padStart(2, '0');
-      const timerEl = document.getElementById('cutoff-timer');
-      if (timerEl) timerEl.textContent = `${h}:${m}:${s}`;
-    }, 1000);
+    function toggleSupportWidget(forceState) {
+      const popover = document.getElementById('support-popover-card');
+      if (!popover) return;
+      if (typeof forceState === 'boolean') {
+        popover.classList.toggle('hidden', !forceState);
+      } else {
+        popover.classList.toggle('hidden');
+      }
+    }
+
+    function openTelegramSupport() {
+      toggleSupportWidget(false);
+      window.open(TELEGRAM_SUPPORT_URL, '_blank', 'noopener,noreferrer');
+    }
+
+    function startCutoffCountdown() {
+      const el = document.getElementById('cutoff-timer');
+      if (!el) return;
+      setInterval(() => {
+        const now = new Date();
+        const end = new Date();
+        end.setHours(23, 59, 59, 999);
+        const diff = Math.max(0, end - now);
+        const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        el.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    }
+    startCutoffCountdown();
   </script>
 </body>
 </html>
